@@ -8,14 +8,14 @@ const skills = [
   { name: "Node.js", wayang: "gatotkaca-node", char: "Gatotkaca", desc: "Backend kuat, terbang tinggi" },
   { name: "Database", wayang: "semar-db", char: "Semar", desc: "Bijak menyimpan dan mengelola data" },
   { name: "DevOps", wayang: "bima-devops", char: "Bima", desc: "Infrastruktur kokoh tak tergoyahkan" },
-  { name: "AI/ML", wayang: "nakula-ai", char: "Nakula", desc: "Kecerdasan buatan yang adaptif" },
+  { name: "Automation", wayang: "nakula-bot", char: "Nakula", desc: "Otomasi cerdas yang adaptif" },
   { name: "Cloud", wayang: "arjuna-cloud", char: "Arjuna v2", desc: "Melayani dari awan tanpa batas" },
   { name: "Next.js", wayang: "arjuna-react", char: "Arjuna", desc: "Fullstack framework andalan" },
   { name: "TypeScript", wayang: "bima-devops", char: "Bima", desc: "Kode yang aman dengan tipe" },
 ];
 
 const projects = [
-  { name: "PromptForge", desc: "AI prompt engineering platform", link: "https://github.com/algojogacor/prompt-forge" },
+  { name: "PromptForge", desc: "Prompt engineering toolkit", link: "https://github.com/algojogacor/prompt-forge" },
   { name: "Warung Ilmu", desc: "Platform edukasi digital", link: "https://warung-ilmu.vercel.app" },
   { name: "Sociosekai Clone", desc: "Social media aggregator", link: "https://sociosekai-clone.vercel.app" },
   { name: "YouTube Channel", desc: "Horror Facts ID — 77K views", link: "https://youtube.com/@horrorfactsid" },

@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎭 Dalang Code — Portfolio
 
-## Getting Started
+> *"Setiap kode adalah lakon. Setiap developer adalah dalang."*
 
-First, run the development server:
+Portfolio pribadi bertema **Wayang Digital** — perpaduan estetika Jawa klasik dengan teknologi modern. Dibangun dengan Next.js 16, Framer Motion, dan Tailwind.
+
+## ✨ Fitur
+
+- 🎨 Tema wayang — setiap skill direpresentasikan sebagai tokoh pewayangan
+- 🖱️ Custom cursor interaktif
+- 📜 Scroll-based animations
+- 🌓 Dark mode native
+- ⚡ Static export + GitHub Pages deploy
+
+## 🛠️ Stack
+
+- **Next.js 16** — React framework
+- **Tailwind CSS v4** — Utility-first styling
+- **Framer Motion** — Animasi halus
+- **TypeScript** — Type safety
+- **Lucide React** — Ikon minimalis
+
+## 🚀 Deploy
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run deploy    # Build + deploy ke GitHub Pages
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📂 Struktur
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+├── app/
+│   ├── page.tsx      # Halaman utama (wayang showcase)
+│   ├── layout.tsx    # Root layout + fonts
+│   └── globals.css   # Tailwind + custom styles
+└── ...
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🎭 Filosofi
 
-## Learn More
+Setiap tokoh wayang mewakili sebuah keahlian:
 
-To learn more about Next.js, take a look at the following resources:
+| Tokoh | Skill | Makna |
+|-------|-------|-------|
+| Arjuna | React, Next.js | Frontend elegan & presisi |
+| Gatotkaca | Node.js | Backend kuat, terbang tinggi |
+| Semar | Database | Bijak mengelola data |
+| Bima | DevOps, TypeScript | Infrastruktur kokoh |
+| Nakula | Automation | Otomasi adaptif |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<p align="center"><i>🎭 Crafted by Arya Rizky Ardhi Pratama</i></p>
