@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: #0A0705;
+  --color-surface: #120E0A;
+  --color-gold: #C8922A;
+  --color-gold-glow: #F5C842;
+  --color-red: #8B1A1A;
+  --color-purple: #3D1F5C;
+  --color-text: #F0E6D3;
+  --color-text-muted: #7A6A55;
+  --color-gold-fx: #C8922A33;
+  --font-display: 'Cinzel Decorative', serif;
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --animate-ink-reveal: ink-reveal 0.8s ease-out forwards;
+  --animate-bounce-glow: bounce-glow 0.6s ease-in-out;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.6s ease-out forwards;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes ink-reveal {
+  0% { clip-path: circle(0% at 50% 50%); opacity: 0; }
+  100% { clip-path: circle(100% at 50% 50%); opacity: 1; }
 }
+
+@keyframes bounce-glow {
+  0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 0 #C8922A00); }
+  40% { transform: translateY(-8px); }
+  60% { transform: translateY(-4px); }
+  50% { filter: drop-shadow(0 0 12px #C8922A88); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes fade-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: #C8922A44; color: #F5C842; }
+
+/* Scroll progress bar - left side */
+.scroll-progress {
+  position: fixed; left: 0; top: 0; width: 2px; height: 0;
+  background: linear-gradient(to bottom, #C8922A, #F5C842);
+  z-index: 100; transition: height 0.1s linear;
+}
+
+/* Noise overlay */
+.noise-overlay::after {
+  content: ''; position: fixed; inset: 0; z-index: 99;
+  opacity: 0.03; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Gunungan spin */
+.gunungan-spin { animation: var(--animate-spin-slow); }
+
+/* Gold border card */
+.card-wayang {
+  background: var(--color-surface);
+  border: 1px solid #C8922A33;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+.card-wayang:hover {
+  border-color: #C8922A;
+  box-shadow: 0 0 20px #C8922A22, 0 0 60px #C8922A08;
+  transform: perspective(800px) rotateY(2deg) rotateX(-2deg);
+}
+
+/* Gold ripple button */
+.btn-gold {
+  background: #C8922A;
+  color: #0A0705;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 999px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.btn-gold:hover { background: #F5C842; transform: scale(1.03); }
+.btn-gold:active::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle, #F5C84288 10%, transparent 70%);
+  animation: ripple 0.6s ease-out;
+}
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* Gunungan clip-path mask */
+.gunungan-mask { clip-path: polygon(50% 0%, 100% 35%, 85% 65%, 100% 100%, 0% 100%, 15% 65%, 0% 35%); }
+
+/* Parallax */
+@media (hover: hover) { .parallax { transition: transform 0.1s ease-out; } }
+
+/* Mobile: disable all heavy effects */
+@media (hover: none) {
+  .parallax { transform: none !important; }
+  .card-wayang:hover { transform: none; }
+  .scroll-progress { display: none; }
 }
